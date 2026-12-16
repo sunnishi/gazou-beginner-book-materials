@@ -5,6 +5,8 @@ AREA_MIN = 12000
 AREA_MAX = 20000
 
 img = cv2.imread("src/blob.jpg")
+if img is None:
+    raise FileNotFoundError("src/blob.jpg を読み込めません")
 img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 # 1. 前処理：ノイズをならしてから2値化

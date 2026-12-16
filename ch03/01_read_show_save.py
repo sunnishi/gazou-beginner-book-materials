@@ -13,4 +13,5 @@ cv2.destroyAllWindows()
 
 # output フォルダーを作り、画像を保存する
 os.makedirs("output", exist_ok=True)
-cv2.imwrite("output/turtle_copy.jpg", img)
+if not cv2.imwrite("output/turtle_copy.jpg", img):
+    raise OSError("画像を保存できません")

@@ -1,12 +1,14 @@
 # 『画像処理が身につく初心者ガイド』教材
 
+v1.0.1（2026年12月16日）　第3章で画像を保存できなかった場合と、第6章で画像を読み込めなかった場合に、原因を示して処理を止めるようにしました。
+
 書籍『画像処理が身につく初心者ガイド　Pythonを使った画像処理技術を学べる実践的な入門書』（西城戸 亮、2026年12月 改訂版）のコードです。本文に載せたコードと同じものを、章ごとのファイルにまとめました。
 
 どのコードも OpenCV 4.14 と 5.1 の両方で動くことを確かめています。
 
 ## 使い方
 
-1. Releases から `gazou_beginner_materials.zip` をダウンロードして展開します（右上の「Code」→「Download ZIP」でもかまいません）。
+1. [v1.0.1 の教材ZIP](https://github.com/sunnishi/gazou-beginner-book-materials/releases/download/v1.0.1/gazou_beginner_materials.zip) をダウンロードして展開します（右上の「Code」→「Download ZIP」でもかまいません）。
 2. OpenCV などを入れます。
 
    ```
