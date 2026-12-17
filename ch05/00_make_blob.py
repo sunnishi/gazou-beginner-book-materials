@@ -26,5 +26,6 @@ cv2.ellipse(img, (530, 580), (85, 85), 0, 180, 360,
             (210, 160, 170), -1)
 
 os.makedirs("src", exist_ok=True)
-cv2.imwrite("src/blob.jpg", img)
+if not cv2.imwrite("src/blob.jpg", img):
+    raise OSError("src/blob.jpg を保存できません")
 print("src/blob.jpg を作りました")

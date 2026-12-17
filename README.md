@@ -1,28 +1,40 @@
 # 『画像処理が身につく初心者ガイド』教材
 
-v1.0.1（2026年12月16日）　第3章で画像を保存できなかった場合と、第6章で画像を読み込めなかった場合に、原因を示して処理を止めるようにしました。
-
 書籍『画像処理が身につく初心者ガイド　Pythonを使った画像処理技術を学べる実践的な入門書』（西城戸 亮、2026年12月 改訂版）のコードです。本文に載せたコードと同じものを、章ごとのファイルにまとめました。
 
 どのコードも OpenCV 4.14 と 5.1 の両方で動くことを確かめています。
 
-## 使い方
+## 最初に読む　v1.1.0
 
-1. [v1.0.1 の教材ZIP](https://github.com/sunnishi/gazou-beginner-book-materials/releases/download/v1.0.1/gazou_beginner_materials.zip) をダウンロードして展開します（右上の「Code」→「Download ZIP」でもかまいません）。
-2. OpenCV などを入れます。
+[教材ZIPをダウンロード](https://github.com/sunnishi/gazou-beginner-book-materials/releases/download/v1.1.0/gazou_beginner_materials.zip)　／　[旧版 v1.0.1](https://github.com/sunnishi/gazou-beginner-book-materials/releases/tag/v1.0.1)
 
-   ```
-   pip install -r requirements.txt
-   ```
+Pythonを準備する前に「面積を比べる.html」をブラウザーで開くと、判定の下限と測り方を切り替えて試せます。通信は不要です。
 
-   OpenCV 5 では AKAZE（第5章）を使うのに `opencv-contrib-python` が必要です。`opencv-python` だけが入っている場合は、先に `pip uninstall opencv-python` で外してください。
-3. 展開したフォルダー（この README があるフォルダー）で、コードを実行します。
+1. Releases の gazou_beginner_materials.zip を展開し、src と ch03 が並ぶフォルダーを作業場所にします。コマンドはこの場所で実行します。既に別の OpenCV を使っている場合は教材用の環境を分けます。
+2. Anaconda Prompt または conda が使えるターミナルで、初回は次の順に実行します。次に使うときは activate から始めます。
 
-   ```
-   python ch03/01_read_show_save.py
-   ```
+```
+conda create -n gazou python=3.12 pip
+conda activate gazou
+python -m pip install -r requirements.txt
+python check_setup.py
+python ch03/01_read_show_save.py
+```
 
-   コードは `src` フォルダーの画像を読み込み、結果を `output` フォルダーに保存します。
+画像のウィンドウを選んでキーを押すと output/turtle_copy.jpg ができます。GUI のない環境では、次のノートブックを使ってください。教材は画像を配列に読み込むため RAM を使います。第5章の 00_make_blob.py は src/blob.jpg を作り直します。自分の写真に置き換えた場合は別名で保存しておきましょう。
+
+### Jupyter で試す
+
+同じ環境で次を実行し、練習.ipynb を開いて上から Shift + Enter で実行します。画面表示は matplotlib に置き換えています。作業場所と環境が違うとファイルや cv2 が見つかりません。
+
+```
+python -m pip install notebook
+python -m notebook
+```
+
+### この版の変更
+
+第5章は画像保存の成否を確認します。第6章は輪郭面積を小数1桁で表示し、10個と異なる場合と画像の端に白い領域が接する場合は HOLD（判定保留）にします。元の教材で10個・NG5個だった画像はこの版も同じです。印刷時期によって書籍の表示例は異なります。画像全体の OK は本書の条件を満たしたという意味だけです。穴や位置ずれ、撮影倍率の違いは別に調べてください。
 
 ## 練習に使う画像
 
